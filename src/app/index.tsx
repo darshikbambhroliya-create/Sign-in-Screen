@@ -1,98 +1,258 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { FontAwesome, Ionicons } from "@expo/vector-icons";
+import { useState } from "react";
+import {
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+export default function SignInScreen() {
+  const [email, setEmail] = useState("elementary221b@gmail.co");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <SafeAreaView style={styles.container}>
+      {/* Logo */}
+      <View style={styles.logoContainer}>
+        <View style={styles.crossVertical} />
+        <View style={styles.crossHorizontal} />
+      </View>
+
+      {/* Heading */}
+      <Text style={styles.title}>Sign In</Text>
+      <Text style={styles.subtitle}>
+        Let’s experience the joy of telecare AI.
+      </Text>
+
+      {/* Email */}
+      <View style={styles.inputWrapper}>
+        <Text style={styles.label}>Email Address</Text>
+
+        <View style={[styles.inputContainer, styles.activeInput]}>
+          <Ionicons name="mail-outline" size={20} color="#444" />
+          <TextInput
+            value={email}
+            onChangeText={setEmail}
+            placeholder="Enter email"
+            style={styles.input}
+          />
+        </View>
+      </View>
+
+      {/* Password */}
+      <View style={styles.inputWrapper}>
+        <Text style={styles.label}>Password</Text>
+
+        <View style={styles.inputContainer}>
+          <Ionicons name="lock-closed-outline" size={20} color="#444" />
+
+          <TextInput
+            value={password}
+            onChangeText={setPassword}
+            placeholder="Enter your password..."
+            secureTextEntry={!showPassword}
+            style={styles.input}
+          />
+
+          <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
+            <Ionicons
+              name={showPassword ? "eye-outline" : "eye-off-outline"}
+              size={20}
+              color="#999"
+            />
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      {/* Button */}
+      <TouchableOpacity style={styles.button}>
+        <Text style={styles.buttonText}>Sign In</Text>
+
+        <Ionicons
+          name="arrow-forward"
+          size={20}
+          color="#fff"
+          style={{ marginLeft: 10 }}
+        />
+      </TouchableOpacity>
+
+      {/* Social Buttons */}
+      <View style={styles.socialContainer}>
+        <TouchableOpacity style={styles.socialBtn}>
+          <FontAwesome name="facebook" size={22} color="#222" />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.socialBtn}>
+          <FontAwesome name="google" size={22} color="#222" />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.socialBtn}>
+          <FontAwesome name="instagram" size={22} color="#222" />
+        </TouchableOpacity>
+      </View>
+
+      {/* Footer */}
+      <View style={styles.footer}>
+        <Text style={styles.footerText}>
+          Don’t have an account? <Text style={styles.link}>Sign Up.</Text>
+        </Text>
+
+        <TouchableOpacity>
+          <Text style={styles.forgot}>Forgot your password?</Text>
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
   );
 }
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
+const PRIMARY = "#8AD80F";
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#F5F5F5",
+    paddingHorizontal: 28,
+    justifyContent: "center",
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+
+  logoContainer: {
+    alignSelf: "center",
+    width: 60,
+    height: 60,
+    marginBottom: 20,
+    justifyContent: "center",
+    alignItems: "center",
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+
+  crossVertical: {
+    position: "absolute",
+    width: 16,
+    height: 50,
+    backgroundColor: PRIMARY,
+    borderRadius: 10,
   },
+
+  crossHorizontal: {
+    position: "absolute",
+    width: 50,
+    height: 16,
+    backgroundColor: PRIMARY,
+    borderRadius: 10,
+  },
+
   title: {
-    textAlign: 'center',
+    fontSize: 42,
+    fontWeight: "700",
+    textAlign: "center",
+    color: "#222",
   },
-  code: {
-    textTransform: 'uppercase',
+
+  subtitle: {
+    textAlign: "center",
+    color: "#777",
+    marginTop: 10,
+    marginBottom: 40,
+    fontSize: 16,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+
+  inputWrapper: {
+    marginBottom: 22,
+  },
+
+  label: {
+    fontSize: 16,
+    fontWeight: "600",
+    marginBottom: 10,
+    color: "#222",
+  },
+
+  inputContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#fff",
+    borderRadius: 18,
+    paddingHorizontal: 16,
+    height: 62,
+    borderWidth: 1,
+    borderColor: "#E6E6E6",
+  },
+
+  activeInput: {
+    borderColor: PRIMARY,
+    shadowColor: PRIMARY,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+
+  input: {
+    flex: 1,
+    marginLeft: 12,
+    fontSize: 16,
+    color: "#222",
+  },
+
+  button: {
+    backgroundColor: PRIMARY,
+    height: 62,
+    borderRadius: 18,
+    justifyContent: "center",
+    alignItems: "center",
+    flexDirection: "row",
+    marginTop: 10,
+  },
+
+  buttonText: {
+    color: "#fff",
+    fontSize: 18,
+    fontWeight: "700",
+  },
+
+  socialContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+    marginTop: 45,
+    gap: 16,
+  },
+
+  socialBtn: {
+    width: 62,
+    height: 62,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: "#DADADA",
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#fff",
+  },
+
+  footer: {
+    marginTop: 40,
+    alignItems: "center",
+  },
+
+  footerText: {
+    color: "#555",
+    fontSize: 15,
+  },
+
+  link: {
+    color: PRIMARY,
+    fontWeight: "700",
+  },
+
+  forgot: {
+    marginTop: 16,
+    color: PRIMARY,
+    fontWeight: "600",
+    textDecorationLine: "underline",
   },
 });
